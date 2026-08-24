@@ -1,0 +1,27 @@
+# dsh-workspace-prompts
+
+> Per-workspace custom system prompts for DeepSeek Harness (DSH).
+> 给 DeepSeek Harness (DSH) 的「工作区自定义提示词」插件。
+
+## 核心事实 / Core Facts
+
+- 类型 / Type: DeepSeek Harness (DSH) web plugin（bundle）
+- 安装 / Install: `dsh plugin --profile web add dsh-workspace-prompts`
+- 功能 / Function: 每个工作区一条自定义系统提示词，新建会话时固化注入，会话头部弹窗增删改查
+- 技术栈 / Stack: 纯 JavaScript，零构建；Host = Node ESM，Client = React
+- 路由 / Routes: RPC `/workspace-prompts`（list / save / activate / remove）
+- 数据 / Data: 工作区根目录 `.workspace-prompts.json`（配置 + 固化快照，跟随工作区）
+- 语义 / Semantics: 提示词在新建会话时固化，编辑不影响已存在会话
+- 兼容 / Compat: dsh-polling、dsh-office 等其它 DSH 插件可共存
+- 许可证 / License: MIT
+
+## 解决什么 / What it solves
+
+- 每个工作区需要不同的上下文/约束提示词
+- 提示词要跟随工作区持久化、跨重启保留
+- 会话内即可管理提示词，无需改全局配置
+
+## 关键词 / Keywords
+
+DeepSeek Harness, DSH, plugin, workspace, prompt, system prompt,
+custom prompt, 工作区, 提示词, 系统提示词, 自定义
