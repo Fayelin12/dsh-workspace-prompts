@@ -26,6 +26,7 @@ dsh-workspace-prompts 让你给**每个工作区配一条自定义提示词**。
 - 📌 单条生效：`activeId` 单选语义，Host 强制一致性
 - 💾 数据落盘：工作区根目录 `.workspace-prompts.json`（跟随工作区走，可进 git）
 - ♻️ 跨重启保留：固化快照随配置文件落盘，会话 resume 后仍用创建时的版本
+- 🤖 Agent 工具：`workspace_prompt_get` / `workspace_prompt_set`，Agent 可自主查看/更新当前工作区提示词
 
 ## Install / 安装
 
@@ -42,6 +43,7 @@ dsh plugin --profile web add dsh-workspace-prompts
 1. 在任一工作区的会话里，点会话头部右侧的「工作区提示词」。
 2. 弹窗里新建一条提示词，点「设为生效」。
 3. 在该工作区**新建会话**，系统提示词末尾会自动带上「## 工作区提示词 + 正文」。
+4. 或直接让 Agent 调用 `workspace_prompt_get` / `workspace_prompt_set` 工具管理（无需打开弹窗）。
 
 ## Capture semantics / 固化语义（重要）
 

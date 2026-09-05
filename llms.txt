@@ -10,6 +10,7 @@
 - 功能 / Function: 每个工作区一条自定义系统提示词，新建会话时固化注入，会话头部弹窗增删改查
 - 技术栈 / Stack: 纯 JavaScript，零构建；Host = Node ESM，Client = React
 - 路由 / Routes: RPC `/workspace-prompts`（list / save / activate / remove）
+- Agent 工具 / Tools: `workspace_prompt_get` / `workspace_prompt_set`（模型可查看/设置当前工作区提示词）
 - 数据 / Data: 工作区根目录 `.workspace-prompts.json`（配置 + 固化快照，跟随工作区）
 - 语义 / Semantics: 提示词在新建会话时固化，编辑不影响已存在会话
 - 兼容 / Compat: dsh-polling、dsh-office 等其它 DSH 插件可共存
