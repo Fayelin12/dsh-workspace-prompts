@@ -46,6 +46,7 @@ dsh plugin --profile web add dsh-workspace-prompts
 - **隔离边界 = 工作区**：插件按会话 cwd 解析注册工作区（与提示词同一条 `workspaceRegistry` 路径），非 git 文件夹（如聚合目录）也精确隔离。
 - **与 DSH 引擎「项目技能」目录同名**：`<gitRoot>/.dsh/skills` 本就是引擎的「项目技能」根（rank 100/200，可遮蔽用户级/内置同名技能）。git 工作区由引擎原生扫描同一目录，非 git 工作区由插件注册的 `workspace` provider 兜底发现；同一文件被两边列出时会自动去重。
 - **工具**：`workspace_skill_list`（已装列表）、`workspace_skill_install`（sourceName / sourceDir / 内联三种源，`replace:true` 覆盖）、`workspace_skill_remove`（卸载）。
+  - ⚠️ 调用约定：参数**平铺**传（`name`/`description` 等直接作为工具参数），不要包在 `parameters` 对象里，否则必填校验会报「missing required property」。
 - **资源文件**：按目录整包复制，SKILL.md 之外的 references/scripts 等一并带走。
 - **已知边界**：同一 git 仓库里的多个 DSH 工作区共享该仓库 `.dsh/skills`（引擎原生语义）；与用户级技能重名时，git 工作区内工作区版优先（rank 更高）。
 

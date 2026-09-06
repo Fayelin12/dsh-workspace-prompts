@@ -21,11 +21,16 @@
 - 存储目录 `.dsh/skills` 与 DSH 引擎「项目技能」目录同名：git 工作区引擎原生扫描（rank 100/200，可遮蔽用户级同名技能），非 git 工作区由插件 provider 兜底；同一文件被两边列出时引擎按名去重。
 - 与提示词的「创建即固化」不同，技能目录是动态的：装/卸后已有会话的 `<available_skills>` 也会刷新。
 
-**验证**
+**验证（本机 dsh web 实机 E2E 通过）**
 
-- 动态插件原型在真实会话里确认：provider 候选进入 `<available_skills>` 目录并随 cwd 门控（同一技能别的 cwd 不出现）；卸载后目录还原。
-- 修复存量 bug：`workspace_prompt_get` 无生效提示词时返回 `activeId: null`，输出 schema 已放宽为 nullable。
-- 部署后需重启 `dsh web` 生效。
+- 动态插件原型确认：provider 候选进入 `<available_skills>` 目录并随 cwd 门控（同一技能别的 cwd 不出现）；卸载后目录还原。
+- 0.2.0 部署后实机闭环：`workspace_skill_install`（内联）→ 目录提醒即时出现 `gproj-wsp-demo` → `skill` 工具经 provider.get 加载到正文 → `workspace_skill_list` 可见 → `workspace_skill_remove` 卸载且目录还原；`.dsh/skills` 目录随安装创建、清理后移除。
+- 修复存量 bug：`workspace_prompt_get` 无生效提示词时返回 `activeId: null`，输出 schema 已放宽为 nullable（实机验证返回 `{"activeId":null,"items":[]}`）。
+- 教训：调用这些工具时参数须**平铺**传入；`toolArgs()` 为兼容层（防御性剥壳，实际不依赖）。
+
+**部署形态**
+
+- profile 依赖切为 `link:G:/Projects/dsh-workspace-prompts`（symlink）：改仓库代码 → 重启 `dsh web` 即生效；正式发版后改回 registry 依赖即可还原。
 
 ## 0.1.4 — 2026-09-05
 
