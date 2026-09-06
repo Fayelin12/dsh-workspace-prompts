@@ -24,6 +24,7 @@
 **验证**
 
 - 动态插件原型在真实会话里确认：provider 候选进入 `<available_skills>` 目录并随 cwd 门控（同一技能别的 cwd 不出现）；卸载后目录还原。
+- 修复存量 bug：`workspace_prompt_get` 无生效提示词时返回 `activeId: null`，输出 schema 已放宽为 nullable。
 - 部署后需重启 `dsh web` 生效。
 
 ## 0.1.4 — 2026-09-05
