@@ -1,7 +1,7 @@
 {
   "name": "dsh-workspace-prompts",
-  "version": "0.1.4",
-  "description": "Per-workspace custom system prompts for DeepSeek Harness (DSH): set one active prompt per workspace, captured into a session at creation time, editable from a session-header dialog. 给 DeepSeek Harness 的「工作区自定义提示词」插件：每个工作区一条生效提示词，新建会话时固化注入，会话头部弹窗增删改查。",
+  "version": "0.2.0",
+  "description": "Per-workspace custom system prompts and workspace-only skills for DeepSeek Harness (DSH): set one active prompt per workspace, captured into a session at creation time, editable from a session-header dialog; install skills into <workspace>/.dsh/skills so only that workspace's sessions see them. 给 DeepSeek Harness 的「工作区自定义提示词 + 工作区专属技能」插件：每个工作区一条生效提示词（新建会话固化注入，会话头部弹窗管理）；也可把技能安装到 <工作区根>/.dsh/skills，仅本工作区会话可见。",
   "license": "MIT",
   "author": "nanfei",
   "keywords": [
@@ -14,6 +14,10 @@
     "prompt",
     "system-prompt",
     "custom-prompt",
+    "workspace-skill",
+    "workspace-skills",
+    "技能",
+    "工作区技能",
     "工作区",
     "提示词",
     "系统提示词",
@@ -53,6 +57,7 @@
     "cordis.patch.yml",
     "README.md",
     "llms.txt",
+    "CHANGELOG.md",
     "LICENSE"
   ],
   "engines": {

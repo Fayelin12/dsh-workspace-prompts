@@ -1,18 +1,27 @@
 # dsh-workspace-prompts
 
-> Per-workspace custom system prompts for DeepSeek Harness (DSH).
-> 给 DeepSeek Harness (DSH) 的「工作区自定义提示词」插件。
+> Per-workspace custom system prompts and workspace-only skills for DeepSeek Harness (DSH).
+> 给 DeepSeek Harness (DSH) 的「工作区自定义提示词 + 工作区专属技能」插件。
 
 ## 核心事实 / Core Facts
 
 - 类型 / Type: DeepSeek Harness (DSH) web plugin（bundle）
 - 安装 / Install: `dsh plugin --profile web add dsh-workspace-prompts`
-- 功能 / Function: 每个工作区一条自定义系统提示词，新建会话时固化注入，会话头部弹窗增删改查
+- 功能 / Function:
+  - 每个工作区一条自定义系统提示词，新建会话时固化注入，会话头部弹窗增删改查
+  - v0.2.0 起：把技能安装为「工作区专属」（`<工作区根>/.dsh/skills`），仅该工作区会话可见
 - 技术栈 / Stack: 纯 JavaScript，零构建；Host = Node ESM，Client = React
 - 路由 / Routes: RPC `/workspace-prompts`（list / save / activate / remove）
-- Agent 工具 / Tools: `workspace_prompt_get` / `workspace_prompt_set`（模型可查看/设置当前工作区提示词）
-- 数据 / Data: 工作区根目录 `.workspace-prompts.json`（配置 + 固化快照，跟随工作区）
-- 语义 / Semantics: 提示词在新建会话时固化，编辑不影响已存在会话
+- Agent 工具 / Tools:
+  - 提示词: `workspace_prompt_get` / `workspace_prompt_set`
+  - 工作区技能: `workspace_skill_list` / `workspace_skill_install` / `workspace_skill_remove`
+- 数据 / Data:
+  - 提示词: 工作区根目录 `.workspace-prompts.json`（配置 + 固化快照，跟随工作区）
+  - 技能: 工作区根目录 `.dsh/skills/<name>/SKILL.md`（与 DSH 引擎项目技能目录同名）
+- 语义 / Semantics:
+  - 提示词: 新建会话时固化，编辑不影响已存在会话
+  - 技能: 动态目录，装/卸后已有会话的技能目录自动刷新；隔离边界 = DSH 注册工作区
+- Provider / Provider: 插件向 `skills` 注册表提供 `workspace` provider，兜底非 git 工作区的技能发现
 - 兼容 / Compat: dsh-polling、dsh-office 等其它 DSH 插件可共存
 - 许可证 / License: MIT
 
@@ -21,8 +30,16 @@
 - 每个工作区需要不同的上下文/约束提示词
 - 提示词要跟随工作区持久化、跨重启保留
 - 会话内即可管理提示词，无需改全局配置
+- 某些技能只想出现在某个工作区（其余工作区不可见、不可调用）
+
+## 已知边界 / Known limits
+
+- 同一 git 仓库内多个 DSH 工作区共享该仓库 `.dsh/skills`（引擎原生项目技能语义）
+- 与用户级技能重名时，git 工作区内工作区版优先（rank 更高）；非 git 工作区由 workspace provider 兜底
+- git 工作区里引擎原生扫描 + provider 会各列一次同一文件，跨层按名去重为同一条
 
 ## 关键词 / Keywords
 
 DeepSeek Harness, DSH, plugin, workspace, prompt, system prompt,
-custom prompt, 工作区, 提示词, 系统提示词, 自定义
+custom prompt, skill, workspace skill, workspace-only skill, project skills,
+工作区, 提示词, 系统提示词, 自定义, 技能, 工作区技能, 项目技能
