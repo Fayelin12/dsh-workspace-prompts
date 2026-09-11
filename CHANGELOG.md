@@ -2,6 +2,25 @@
 
 本插件按 semver 发版；每次发版在此记录动机与改动。
 
+## 0.2.2 — 2026-09-11（未发布）
+
+**动机**：DSH 升级到 0.1.5 后，会话头部弹窗的每个操作都报「操作失败」——工作区提示词的 RPC 通道其实从未注册上。
+
+**根因（实机定位）**
+
+- 0.1.5 起 `connection.rpc` 改为「以读取该服务的 context 为 owner」：`rpc.handle` 内部执行 `owner.effect(() => owner.webServer.register(route))`，而这个 owner 的 fiber 是 **connection 插件自己的 fiber**，其上没有 `webServer` 注入，解析直接抛 `cannot get property "webServer" without inject`。
+- 该异常发生在 `ctx.effect` 的子 fiber 里，不冒泡：`plugin.log` 只留下 `rpc: registering channel /workspace-prompts`，看起来像注册成功。实际 `/workspace-prompts/*` 未注册，请求落到前端静态兜底返回 405，客户端 `connection.rpc.call` 抛错 → 统一文案「操作失败，请重试」。
+
+**改动（Host `lib/index.js`）**
+
+- 改用服务自身暴露的 `connection.register(owner, channel, handler)`：用 `ctx.inject(['connection', 'webServer'], webCtx => …)` 拿到的子 context 作**显式 owner**，它带 `webServer` 注入，`owner.webServer` 可解析。信封处理与 loopback 鉴权仍由引擎完成（`rpc.handle` 本就是「把当前 context 绑成 owner」的 `register`，未绕过任何逻辑）。
+- 注册失败改为「先落日志再抛出」（`rpc: REGISTER FAILED`），同类故障不再静默。
+
+**验证**
+
+- 运行中的 dsh web（connection 0.1.5-rc.2）用动态 Cordis 插件复现：`connection.rpc.handle(...)` 抛上述错误；同进程改调 `connection.register(webCtx, …)` 后，`POST /<channel>/list` 由 405（未注册）变为 401（已注册、走到 loopback 鉴权）。
+- 重启 `dsh web` 后需再走一遍弹窗增删改做端到端确认。
+
 ## 0.2.1 — 2026-09-06（未发布）
 
 - 放宽工作区提示词正文上限：`maxContentLen` 4000 → **8000** 字符（Host `CONFIG` 校验与 Client 输入框 `LIMITS` 同步调整）；标题上限维持 50。
